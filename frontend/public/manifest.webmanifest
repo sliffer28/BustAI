@@ -1,0 +1,20 @@
+{
+  "name": "BustAI",
+  "short_name": "BustAI",
+  "description": "Local-first AI chat workspace for phone, tablet, and laptop.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#091117",
+  "theme_color": "#091117",
+  "categories": ["productivity", "utilities", "developer"],
+  "icons": [
+    {
+      "src": "/bustai-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

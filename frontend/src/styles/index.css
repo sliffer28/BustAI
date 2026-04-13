@@ -1,0 +1,234 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #1c242a;
+  background:
+    radial-gradient(circle at top left, rgba(20, 128, 126, 0.18), transparent 32%),
+    radial-gradient(circle at bottom right, rgba(241, 138, 82, 0.14), transparent 28%),
+    #f7f5f0;
+  font-family: "Segoe UI Variable Text", "Trebuchet MS", "Segoe UI", sans-serif;
+  text-rendering: optimizeLegibility;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: #1c242a;
+}
+
+body.dark-theme {
+  color: #e8eef2;
+  background:
+    radial-gradient(circle at top left, rgba(20, 128, 126, 0.14), transparent 32%),
+    radial-gradient(circle at bottom right, rgba(241, 138, 82, 0.1), transparent 28%),
+    #091117;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(28, 48, 57, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(28, 48, 57, 0.03) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.6), transparent 85%);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(28, 48, 57, 0.18);
+  border-radius: 999px;
+}
+
+body.dark-theme ::-webkit-scrollbar-thumb {
+  background: rgba(181, 201, 214, 0.24);
+}
+
+@layer components {
+  .panel-surface {
+    @apply rounded-3xl border border-white/60 bg-white/80 shadow-panel backdrop-blur;
+  }
+
+  .sidebar-surface {
+    background:
+      linear-gradient(180deg, rgba(28, 48, 57, 0.98), rgba(16, 23, 29, 0.96)),
+      linear-gradient(135deg, rgba(20, 128, 126, 0.2), transparent 40%);
+  }
+
+  .ring-accent {
+    @apply border border-lagoon/20 bg-lagoon/10 text-lagoon;
+  }
+
+  .stagger-fade {
+    animation: slide-up 320ms ease both;
+  }
+
+  .themed-control {
+    @apply border border-slate-200/70 bg-white/70 text-slate-700;
+  }
+
+  .themed-input {
+    @apply border border-slate-200 bg-white;
+  }
+
+  .themed-admin-button {
+    @apply bg-slate-900 text-white;
+  }
+}
+
+body.dark-theme::before {
+  background-image:
+    linear-gradient(rgba(169, 190, 203, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(169, 190, 203, 0.04) 1px, transparent 1px);
+}
+
+body.dark-theme .panel-surface {
+  border-color: rgba(120, 145, 164, 0.28);
+  background: rgba(12, 20, 27, 0.82);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+body.dark-theme .sidebar-surface {
+  background:
+    linear-gradient(180deg, rgba(5, 11, 15, 0.98), rgba(7, 14, 19, 0.96)),
+    linear-gradient(135deg, rgba(20, 128, 126, 0.16), transparent 40%);
+}
+
+body.dark-theme .text-ink {
+  color: #f1f5f9 !important;
+}
+
+body.dark-theme .text-slate-400 {
+  color: #8ea4b5 !important;
+}
+
+body.dark-theme .text-slate-500,
+body.dark-theme .text-slate-600,
+body.dark-theme .text-slate-700 {
+  color: #b8c7d2 !important;
+}
+
+body.dark-theme .bg-white,
+body.dark-theme .bg-white\/70,
+body.dark-theme .bg-white\/80,
+body.dark-theme .bg-white\/85 {
+  background: rgba(16, 27, 35, 0.88) !important;
+}
+
+body.dark-theme .bg-slate-50\/80,
+body.dark-theme .bg-slate-50\/90,
+body.dark-theme .bg-slate-100 {
+  background: rgba(17, 28, 36, 0.92) !important;
+}
+
+body.dark-theme .bg-slate-900 {
+  background: #e2e8f0 !important;
+  color: #091117 !important;
+}
+
+body.dark-theme .themed-control {
+  border-color: rgba(120, 145, 164, 0.28) !important;
+  background: rgba(16, 27, 35, 0.88) !important;
+  color: #dce7ee !important;
+}
+
+body.dark-theme .themed-input {
+  border-color: rgba(120, 145, 164, 0.28) !important;
+  background: rgba(16, 27, 35, 0.88) !important;
+  color: #f1f5f9 !important;
+}
+
+body.dark-theme .themed-admin-button {
+  background: #f1f5f9 !important;
+  color: #091117 !important;
+}
+
+body.dark-theme .border-slate-200,
+body.dark-theme .border-slate-200\/70,
+body.dark-theme .border-white\/60,
+body.dark-theme .border-white\/70,
+body.dark-theme .border-slate-100 {
+  border-color: rgba(120, 145, 164, 0.25) !important;
+}
+
+body.dark-theme input,
+body.dark-theme textarea,
+body.dark-theme select {
+  color: #f1f5f9;
+}
+
+body.dark-theme .themed-select {
+  color: #f1f5f9 !important;
+  color-scheme: dark;
+}
+
+body.dark-theme .themed-select option {
+  background-color: #10212b;
+  color: #f1f5f9;
+}
+
+body.dark-theme input::placeholder,
+body.dark-theme textarea::placeholder {
+  color: #8ea4b5;
+}
+
+.message-markdown pre {
+  margin: 0;
+  font-family: "Consolas", "SFMono-Regular", "Cascadia Code", monospace;
+}
+
+.message-markdown code {
+  font-family: "Consolas", "SFMono-Regular", "Cascadia Code", monospace;
+}
+
+.message-markdown ul,
+.message-markdown ol {
+  margin: 0;
+}
+
+.message-markdown p,
+.message-markdown li,
+.message-markdown h4 {
+  margin: 0;
+}
+
+body.dark-theme .dark-code-inline {
+  background: rgba(148, 163, 184, 0.16) !important;
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
